@@ -1,0 +1,17 @@
+EJERCICIO 1:
+Ventas Totales: 5000000
+Resultado correcto
+
+EJERCICIO 2:
+Máximo en uso detectado: 3
+
+EJERCICIO 3:
+Items producidos: 20
+Items consumidos: 20
+
+EJERCICIO 4:
+Lectores concurrentes detectados 
+Escritor exclusivo
+
+EJERCICIO 5:
+Todos los hilos sincronizados correctamente
