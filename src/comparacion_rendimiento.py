@@ -76,3 +76,4 @@ if tiempo_concurrente < tiempo_secuencial:
     print("Concurrente más rápido")
 else:
     print("Secuencial más rápido")
+

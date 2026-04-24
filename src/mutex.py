@@ -24,3 +24,4 @@ for t in hilos:
 
 print("Ventas Totales:", boletos_vendidos)
 print("Esperado:", N_HILOS * M_VENTAS)
+

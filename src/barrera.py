@@ -35,3 +35,4 @@ for i in range(N_TOTAL):
 
 for t in hilos:
     t.join()
+    
