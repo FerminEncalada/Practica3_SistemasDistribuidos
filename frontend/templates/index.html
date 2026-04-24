@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<title>Simulador Sistemas Distribuidos</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+<h1>Arquitectura de Sistemas Distribuidos</h1>
+<p>Panel interactivo de simulaciones concurrentes</p>
+</header>
+
+<div class="grid">
+
+<div class="card">
+<h2>1 Mutex</h2>
+<p>Condiciones de carrera y exclusión mutua</p>
+<button onclick="runAlgo('mutex')">Ejecutar</button>
+</div>
+
+<div class="card">
+<h2>2 Semáforos</h2>
+<p>Control de recursos limitados</p>
+<button onclick="runAlgo('semaforo')">Ejecutar</button>
+</div>
+
+<div class="card">
+<h2>3 Productor Consumidor</h2>
+<p>Buffer compartido sincronizado</p>
+<button onclick="runAlgo('productor')">Ejecutar</button>
+</div>
+
+<div class="card">
+<h2>4 Lectores Escritores</h2>
+<p>Lectura concurrente y escritura exclusiva</p>
+<button onclick="runAlgo('lectores')">Ejecutar</button>
+</div>
+
+<div class="card">
+<h2>5 Barrera</h2>
+<p>Sincronización por fases</p>
+<button onclick="runAlgo('barrera')">Ejecutar</button>
+</div>
+
+<div class="card destaque">
+<h2>Comparación Rendimiento</h2>
+<p>Secuencial vs concurrente</p>
+<button onclick="runAlgo('rendimiento')">Ejecutar</button>
+</div>
+
+</div>
+
+<section class="panel-resultados">
+<h2>Salida de simulación</h2>
+<div id="estado">Esperando ejecución...</div>
+<pre id="output"></pre>
+</section>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
