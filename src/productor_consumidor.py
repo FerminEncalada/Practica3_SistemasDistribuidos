@@ -2,35 +2,42 @@ import threading
 import time
 import random
 
-semaforo = threading.Semaphore(3)
-en_uso = 0
+buffer = []
+BUFFER_SIZE = 10
+
 mutex = threading.Lock()
+espacios_vacios = threading.Semaphore(BUFFER_SIZE)
+productos = threading.Semaphore(0)
 
-def atleta(id):
-    global en_uso
+TOTAL_ITEMS = 20
 
-    print(f"Atleta {id} esperando")
+def productor():
+    for i in range(TOTAL_ITEMS):
+        item = f"Pan {i}"
 
-    semaforo.acquire()
+        espacios_vacios.acquire()
+        with mutex:
+            buffer.append(item)
+            print(f"Produjo: {item} | buffer: {len(buffer)}")
 
-    with mutex:
-        en_uso += 1
-        print(f"Atleta {id} usando máquina | en uso: {en_uso}")
+        productos.release()
+        time.sleep(random.uniform(0.1, 0.5))
 
-    time.sleep(random.uniform(0.5, 2))
+def consumidor():
+    for _ in range(TOTAL_ITEMS):
+        productos.acquire()
+        with mutex:
+            item = buffer.pop(0)
+            print(f"Consumió: {item} | buffer: {len(buffer)}")
 
-    with mutex:
-        en_uso -= 1
-        print(f"Atleta {id} terminó | en uso: {en_uso}")
+        espacios_vacios.release()
+        time.sleep(random.uniform(0.2, 0.6))
 
-    semaforo.release()
+p = threading.Thread(target=productor)
+c = threading.Thread(target=consumidor)
 
-hilos = []
+p.start()
+c.start()
 
-for i in range(8):
-    t = threading.Thread(target=atleta, args=(i,))
-    hilos.append(t)
-    t.start()
-
-for t in hilos:
-    t.join()
+p.join()
+c.join()
